@@ -15,9 +15,14 @@ Calendario mestruale per Android, ridotto all'essenziale: **inizia, un tocco; fi
   con il pulsante "Sono iniziate".
 - **Calendario** con i giorni registrati (pieni) e previsti (contornati). Tocca un giorno passato per segnare
   inizio o fine in quella data, o per eliminare un ciclo. "Scegli un altro giorno…" serve se hai dimenticato di segnarlo.
-- **Storico** con la durata di ogni ciclo.
-- Se dimentichi di segnare la fine, l'app te lo chiede; dopo 14 giorni chiude il ciclo da sola con la durata impostata.
-- Italiano e inglese, tema chiaro e scuro.
+- **Descrizione** per ogni ciclo (sintomi, umore, flusso…): "Aggiungi una descrizione" sotto il pulsante mentre
+  il ciclo è in corso, oppure tocca un ciclo nello storico o un suo giorno nel calendario.
+- **Storico** con la durata di ogni ciclo e la sua descrizione.
+- **Fine automatica** (facoltativa, in Impostazioni): se dimentichi di toccare "Fine ciclo", il ciclo si chiude da solo
+  quando ha raggiunto la durata delle mestruazioni impostata. Senza questa opzione l'app ti chiede se hai dimenticato
+  di segnare la fine e dopo 14 giorni chiude comunque il ciclo con la durata impostata.
+- **Lingua**: italiano o inglese, da scegliere in Impostazioni (di base segue la lingua del telefono). Vale anche per
+  widget e notifiche. Tema chiaro e scuro.
 
 ## Privacy
 
