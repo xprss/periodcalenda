@@ -54,9 +54,12 @@ class HomeScreenTest {
     @Test
     fun descriptionCanBeAddedToTheOngoingPeriod() {
         compose.onNodeWithText(context.getString(R.string.action_start)).performClick()
+        // Let the "start saved" snackbar go away: it sits over the bottom of the screen.
+        compose.mainClock.advanceTimeBy(15_000)
         compose.waitForIdle()
         compose.onNodeWithText(context.getString(R.string.note_add)).performScrollTo().performClick()
         compose.waitForIdle()
+        compose.onNodeWithText(context.getString(R.string.note_hint)).assertExists()
         compose.onNode(hasSetTextAction()).performTextInput("Crampi forti")
         compose.onNodeWithText(context.getString(R.string.save)).performClick()
         compose.waitForIdle()
