@@ -22,7 +22,9 @@ Calendario mestruale per Android, ridotto all'essenziale: **inizia, un tocco; fi
 ## Privacy
 
 L'app **non ha il permesso di accedere a internet**: i dati restano solo nel telefono, nella memoria privata dell'app.
-Usa solo due permessi: notifiche (per i promemoria, solo se li attivi) e avvio del telefono (per riprogrammarli).
+Chiede le notifiche (per i promemoria, solo se li attivi) e l'avvio del telefono (per riprogrammarli).
+La libreria WorkManager, che programma i promemoria, aggiunge da sé alcuni permessi tecnici (stato della rete,
+wake lock, servizio in primo piano): nessuno di questi permette di inviare dati fuori dal telefono.
 
 ## Scaricare e installare l'APK
 
