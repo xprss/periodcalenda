@@ -1,12 +1,14 @@
 package io.github.xprss.periodcalenda
 
 import android.content.Context
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
@@ -64,7 +66,9 @@ class HomeScreenTest {
         compose.onNodeWithText(context.getString(R.string.save)).performClick()
         compose.waitForIdle()
         assertEquals("Crampi forti", repo.current.periods.single().note)
-        compose.onNodeWithText("Crampi forti").performScrollTo().assertIsDisplayed()
+        // Shown under the big button and in the history.
+        compose.onAllNodesWithText("Crampi forti").assertCountEquals(2)
+        compose.onAllNodesWithText("Crampi forti")[0].performScrollTo().assertIsDisplayed()
     }
 
     @Test
