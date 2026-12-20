@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Ciclo</string>
+    <string name="widget_name">Ciclo</string>
+    <string name="widget_description">Start and end your period with one tap</string>
+
+    <!-- The big button (app and widget) -->
+    <string name="action_start">Period started</string>
+    <string name="action_end">Period ended</string>
+    <string name="pick_other_day">Another day…</string>
+    <string name="picker_title_start">When did it start?</string>
+    <string name="picker_title_end">When did it end?</string>
+
+    <string name="done_started">Start saved</string>
+    <string name="done_ended">End saved</string>
+    <string name="done_reopened">Period reopened</string>
+    <string name="done_deleted">Period deleted</string>
+    <string name="nothing_changed">Nothing to change on that day</string>
+    <string name="undo">Undo</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="back">Back</string>
+    <string name="enable">Turn on</string>
+    <string name="no_thanks">No thanks</string>
+
+    <!-- Status -->
+    <string name="status_no_data_title">Hi!</string>
+    <string name="status_no_data_body">Tap the button when your period starts.</string>
+    <string name="status_in_period_title">Day %1$d</string>
+    <string name="status_in_period_body">of your period · expected end %1$s</string>
+    <string name="status_today_title">Today</string>
+    <string name="status_tomorrow_title">Tomorrow</string>
+    <string name="status_expected_body">your next period is expected · %1$s</string>
+    <plurals name="status_days_title">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <string name="status_upcoming_body">to your next period · %1$s</string>
+    <plurals name="status_late_title">
+        <item quantity="one">%d day late</item>
+        <item quantity="other">%d days late</item>
+    </plurals>
+    <string name="status_late_body">expected %1$s</string>
+    <string name="cycle_day">Cycle day %1$d</string>
+
+    <!-- Widget -->
+    <string name="widget_no_data">Ciclo</string>
+    <string name="widget_no_data_detail">Tap when it starts</string>
+    <string name="widget_in_period_detail">of your period</string>
+    <plurals name="widget_in_days">
+        <item quantity="one">In %d day</item>
+        <item quantity="other">In %d days</item>
+    </plurals>
+
+    <!-- Cards -->
+    <string name="reminder_card_text">Want a reminder 2 days and 1 day before your next period?</string>
+    <string name="overdue_card_text">Forgot to mark the end?</string>
+    <string name="overdue_card_action">End it on %1$s</string>
+
+    <!-- Calendar and history -->
+    <string name="previous_month">Previous month</string>
+    <string name="next_month">Next month</string>
+    <string name="legend_period">Period</string>
+    <string name="legend_predicted">Expected</string>
+    <string name="day_action_start">Period started on this day</string>
+    <string name="day_action_end">Period ended on this day</string>
+    <string name="day_action_delete">Delete this period</string>
+    <string name="history_title">History</string>
+    <string name="history_empty">Your periods will show up here.</string>
+    <string name="history_ongoing">ongoing</string>
+    <string name="history_cycle">cycle of %1$s</string>
+    <plurals name="days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_cycle_length">Cycle length</string>
+    <string name="settings_cycle_length_hint">Days from the start of one period to the start of the next.</string>
+    <string name="settings_average">Your average: %1$s</string>
+    <string name="settings_use">Use</string>
+    <string name="settings_period_length">Period length</string>
+    <string name="settings_reminders">Reminders</string>
+    <string name="settings_reminders_hint">A notification 2 days and 1 day before the expected start.</string>
+    <string name="settings_notifications_denied">Notifications are blocked: allow them in the system settings.</string>
+    <string name="settings_delete_all">Delete all data</string>
+    <string name="settings_delete_confirm_title">Delete everything?</string>
+    <string name="settings_delete_confirm_body">All logged periods and settings will be removed from this phone.</string>
+    <string name="settings_privacy">Your data stays on this phone: the app has no internet access.</string>
+    <string name="settings_version">Version %1$s</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel">Period reminders</string>
+    <string name="notification_title">Period reminder</string>
+    <plurals name="notification_text">
+        <item quantity="one">Hey, your period should start tomorrow.</item>
+        <item quantity="other">Hey, your period should start in %d days.</item>
+    </plurals>
+    <string name="notification_action_started">It started</string>
+</resources>

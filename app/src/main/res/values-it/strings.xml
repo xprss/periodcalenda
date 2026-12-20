@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">Ciclo</string>
+    <string name="widget_description">Inizio e fine del ciclo con un tocco</string>
+
+    <!-- Il pulsante grande (app e widget) -->
+    <string name="action_start">Inizio ciclo</string>
+    <string name="action_end">Fine ciclo</string>
+    <string name="pick_other_day">Scegli un altro giorno…</string>
+    <string name="picker_title_start">Quando è iniziato?</string>
+    <string name="picker_title_end">Quando è finito?</string>
+
+    <string name="done_started">Inizio segnato</string>
+    <string name="done_ended">Fine segnata</string>
+    <string name="done_reopened">Ciclo riaperto</string>
+    <string name="done_deleted">Ciclo eliminato</string>
+    <string name="nothing_changed">Niente da cambiare in quel giorno</string>
+    <string name="undo">Annulla</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Annulla</string>
+    <string name="delete">Elimina</string>
+    <string name="back">Indietro</string>
+    <string name="enable">Attiva</string>
+    <string name="no_thanks">No grazie</string>
+
+    <!-- Stato -->
+    <string name="status_no_data_title">Ciao!</string>
+    <string name="status_no_data_body">Tocca il pulsante quando inizia il ciclo.</string>
+    <string name="status_in_period_title">Giorno %1$d</string>
+    <string name="status_in_period_body">di ciclo · fine prevista %1$s</string>
+    <string name="status_today_title">Oggi</string>
+    <string name="status_tomorrow_title">Domani</string>
+    <string name="status_expected_body">è previsto il prossimo ciclo · %1$s</string>
+    <plurals name="status_days_title">
+        <item quantity="one">%d giorno</item>
+        <item quantity="many">%d giorni</item>
+        <item quantity="other">%d giorni</item>
+    </plurals>
+    <string name="status_upcoming_body">al prossimo ciclo · %1$s</string>
+    <plurals name="status_late_title">
+        <item quantity="one">%d giorno di ritardo</item>
+        <item quantity="many">%d giorni di ritardo</item>
+        <item quantity="other">%d giorni di ritardo</item>
+    </plurals>
+    <string name="status_late_body">previsto %1$s</string>
+    <string name="cycle_day">Giorno %1$d del ciclo</string>
+
+    <!-- Widget -->
+    <string name="widget_no_data">Ciclo</string>
+    <string name="widget_no_data_detail">Tocca quando inizia</string>
+    <string name="widget_in_period_detail">di ciclo</string>
+    <plurals name="widget_in_days">
+        <item quantity="one">Tra %d giorno</item>
+        <item quantity="many">Tra %d giorni</item>
+        <item quantity="other">Tra %d giorni</item>
+    </plurals>
+
+    <!-- Card -->
+    <string name="reminder_card_text">Vuoi un promemoria 2 giorni e 1 giorno prima del prossimo ciclo?</string>
+    <string name="overdue_card_text">Hai dimenticato di segnare la fine?</string>
+    <string name="overdue_card_action">Termina il %1$s</string>
+
+    <!-- Calendario e storico -->
+    <string name="previous_month">Mese precedente</string>
+    <string name="next_month">Mese successivo</string>
+    <string name="legend_period">Ciclo</string>
+    <string name="legend_predicted">Previsto</string>
+    <string name="day_action_start">Inizio ciclo in questo giorno</string>
+    <string name="day_action_end">Fine ciclo in questo giorno</string>
+    <string name="day_action_delete">Elimina questo ciclo</string>
+    <string name="history_title">Storico</string>
+    <string name="history_empty">Qui vedrai i tuoi cicli.</string>
+    <string name="history_ongoing">in corso</string>
+    <string name="history_cycle">ciclo di %1$s</string>
+    <plurals name="days">
+        <item quantity="one">%d giorno</item>
+        <item quantity="many">%d giorni</item>
+        <item quantity="other">%d giorni</item>
+    </plurals>
+
+    <!-- Impostazioni -->
+    <string name="settings_title">Impostazioni</string>
+    <string name="settings_cycle_length">Durata del ciclo</string>
+    <string name="settings_cycle_length_hint">Giorni dall\'inizio di un ciclo all\'inizio del successivo.</string>
+    <string name="settings_average">La tua media: %1$s</string>
+    <string name="settings_use">Usa</string>
+    <string name="settings_period_length">Durata delle mestruazioni</string>
+    <string name="settings_reminders">Promemoria</string>
+    <string name="settings_reminders_hint">Una notifica 2 giorni e 1 giorno prima dell\'inizio previsto.</string>
+    <string name="settings_notifications_denied">Le notifiche sono bloccate: consentile nelle impostazioni di sistema.</string>
+    <string name="settings_delete_all">Elimina tutti i dati</string>
+    <string name="settings_delete_confirm_title">Eliminare tutto?</string>
+    <string name="settings_delete_confirm_body">Tutti i cicli registrati e le impostazioni verranno rimossi da questo telefono.</string>
+    <string name="settings_privacy">I tuoi dati restano su questo telefono: l\'app non ha accesso a internet.</string>
+    <string name="settings_version">Versione %1$s</string>
+
+    <!-- Notifiche -->
+    <string name="notification_channel">Promemoria ciclo</string>
+    <string name="notification_title">Promemoria ciclo</string>
+    <plurals name="notification_text">
+        <item quantity="one">Ehi, dovresti avere le mestruazioni domani.</item>
+        <item quantity="many">Ehi, dovresti avere le mestruazioni tra %d giorni.</item>
+        <item quantity="other">Ehi, dovresti avere le mestruazioni tra %d giorni.</item>
+    </plurals>
+    <string name="notification_action_started">Sono iniziate</string>
+</resources>
