@@ -1,5 +1,6 @@
 package io.github.xprss.periodcalenda.ui
 
+import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -19,6 +20,11 @@ import io.github.xprss.periodcalenda.ui.theme.CicloTheme
 import java.time.LocalDate
 
 class MainActivity : ComponentActivity() {
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLocale.wrap(newBase, PeriodRepository.get(newBase).current.language))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)

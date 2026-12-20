@@ -4,8 +4,10 @@ package io.github.xprss.periodcalenda.core
 data class CycleSettings(
     val cycleLength: Int = DEFAULT_CYCLE_LENGTH,
     val periodLength: Int = DEFAULT_PERIOD_LENGTH,
+    /** Close an ongoing period by itself once it has lasted [periodLength] days. */
+    val autoEnd: Boolean = false,
 ) {
-    fun coerced(): CycleSettings = CycleSettings(
+    fun coerced(): CycleSettings = copy(
         cycleLength = cycleLength.coerceIn(MIN_CYCLE_LENGTH, MAX_CYCLE_LENGTH),
         periodLength = periodLength.coerceIn(MIN_PERIOD_LENGTH, MAX_PERIOD_LENGTH),
     )

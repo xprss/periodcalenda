@@ -13,6 +13,7 @@ import io.github.xprss.periodcalenda.core.PeriodLog
 import io.github.xprss.periodcalenda.data.AppState
 import io.github.xprss.periodcalenda.data.PeriodRepository
 import io.github.xprss.periodcalenda.receiver.ActionReceiver
+import io.github.xprss.periodcalenda.ui.AppLocale
 import io.github.xprss.periodcalenda.ui.Format
 import io.github.xprss.periodcalenda.ui.MainActivity
 import java.time.LocalDate
@@ -30,7 +31,7 @@ object WidgetUpdater {
     }
 
     fun buildViews(context: Context, state: AppState, today: LocalDate): RemoteViews {
-        val res = context.resources
+        val res = AppLocale.wrap(context, state.language).resources
         val status = CycleCalculator.status(state.periods, state.settings, today)
         val action = PeriodLog.primaryAction(state.periods, today)
         return RemoteViews(context.packageName, R.layout.widget_period).apply {

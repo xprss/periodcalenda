@@ -14,6 +14,7 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import io.github.xprss.periodcalenda.R
 import io.github.xprss.periodcalenda.receiver.ActionReceiver
+import io.github.xprss.periodcalenda.ui.AppLocale
 import io.github.xprss.periodcalenda.ui.MainActivity
 
 object Notifications {
@@ -28,7 +29,8 @@ object Notifications {
         return permitted && NotificationManagerCompat.from(context).areNotificationsEnabled()
     }
 
-    private fun ensureChannel(context: Context) {
+    private fun ensureChannel(appContext: Context) {
+        val context = AppLocale.localized(appContext)
         val manager = context.getSystemService(NotificationManager::class.java) ?: return
         manager.createNotificationChannel(
             NotificationChannel(
@@ -40,9 +42,10 @@ object Notifications {
     }
 
     @SuppressLint("MissingPermission")
-    fun showReminder(context: Context, daysBefore: Int) {
-        if (!canNotify(context)) return
-        ensureChannel(context)
+    fun showReminder(appContext: Context, daysBefore: Int) {
+        if (!canNotify(appContext)) return
+        ensureChannel(appContext)
+        val context = AppLocale.localized(appContext)
         val text = context.resources.getQuantityString(R.plurals.notification_text, daysBefore, daysBefore)
         val open = PendingIntent.getActivity(
             context,

@@ -94,6 +94,21 @@
     <string name="settings_privacy">I tuoi dati restano su questo telefono: l\'app non ha accesso a internet.</string>
     <string name="settings_version">Versione %1$s</string>
 
+    <!-- Descrizioni -->
+    <string name="note_title">Descrizione</string>
+    <string name="note_hint">Sintomi, umore, flusso…</string>
+    <string name="note_add">Aggiungi una descrizione</string>
+    <string name="note_edit">Modifica la descrizione</string>
+    <string name="save">Salva</string>
+    <string name="done_note_saved">Descrizione salvata</string>
+    <string name="day_action_note">Descrizione di questo ciclo</string>
+
+    <!-- Fine automatica e lingua -->
+    <string name="settings_auto_end">Termina automaticamente</string>
+    <string name="settings_auto_end_hint">Se dimentichi di toccare \"Fine ciclo\", il ciclo si chiude da solo dopo %1$s, la durata delle mestruazioni impostata sopra.</string>
+    <string name="settings_language">Lingua</string>
+    <string name="language_system">Lingua del telefono</string>
+
     <!-- Notifiche -->
     <string name="notification_channel">Promemoria ciclo</string>
     <string name="notification_title">Promemoria ciclo</string>

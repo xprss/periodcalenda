@@ -2,6 +2,8 @@ package io.github.xprss.periodcalenda
 
 import android.content.Context
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -46,6 +48,18 @@ class HomeScreenTest {
         compose.onNodeWithText(context.getString(R.string.action_end)).performClick()
         compose.waitForIdle()
         assertEquals(LocalDate.now(), repo.current.periods.single().end)
+    }
+
+    @Test
+    fun descriptionCanBeAddedToTheOngoingPeriod() {
+        compose.onNodeWithText(context.getString(R.string.action_start)).performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText(context.getString(R.string.note_add)).performClick()
+        compose.onNode(hasSetTextAction()).performTextInput("Crampi forti")
+        compose.onNodeWithText(context.getString(R.string.save)).performClick()
+        compose.waitForIdle()
+        assertEquals("Crampi forti", repo.current.periods.single().note)
+        compose.onNodeWithText("Crampi forti").assertIsDisplayed()
     }
 
     @Test

@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
@@ -31,6 +32,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.SnackbarDuration
@@ -46,6 +48,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -53,6 +56,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.github.xprss.periodcalenda.R
@@ -89,6 +94,8 @@ fun HomeScreen(
     val action = remember(state, today) { PeriodLog.primaryAction(state.periods, today) }
     var showPicker by remember { mutableStateOf(false) }
     var selectedDay by remember { mutableStateOf<LocalDate?>(null) }
+    var editingNote by remember { mutableStateOf<Period?>(null) }
+    val noteSaved = stringResource(R.string.done_note_saved)
 
     val undoLabel = stringResource(R.string.undo)
     val nothingChanged = stringResource(R.string.nothing_changed)
@@ -146,6 +153,10 @@ fun HomeScreen(
                 Text(stringResource(R.string.pick_other_day))
             }
 
+            PeriodLog.ongoing(state.periods, today)?.let { ongoing ->
+                NoteSummary(ongoing) { editingNote = ongoing }
+            }
+
             if (status is CycleStatus.InPeriod && status.overdue) {
                 val ongoing = PeriodLog.ongoing(state.periods, today)
                 if (ongoing != null) {
@@ -175,9 +186,14 @@ fun HomeScreen(
 
             CalendarCard(state, today) { day -> if (!day.isAfter(today)) selectedDay = day }
 
-            HistoryCard(state, today) { period ->
-                commit(PeriodLog.delete(state.periods, period.start), res.getString(R.string.done_deleted))
-            }
+            HistoryCard(
+                state = state,
+                today = today,
+                onEditNote = { editingNote = it },
+                onDelete = { period ->
+                    commit(PeriodLog.delete(state.periods, period.start), res.getString(R.string.done_deleted))
+                },
+            )
 
             Spacer(Modifier.size(8.dp))
         }
@@ -234,8 +250,84 @@ fun HomeScreen(
                 selectedDay = null
                 commit(periods, message)
             },
+            onEditNote = { period ->
+                selectedDay = null
+                editingNote = period
+            },
         )
     }
+
+    editingNote?.let { period ->
+        NoteDialog(
+            period = period,
+            onDismiss = { editingNote = null },
+            onSave = { text ->
+                editingNote = null
+                repo.setNote(period.start, text)
+                scope.launch {
+                    snackbar.currentSnackbarData?.dismiss()
+                    snackbar.showSnackbar(noteSaved)
+                }
+            },
+        )
+    }
+}
+
+/** Under the big button while a period is going on: its description, or a way to add one. */
+@Composable
+private fun NoteSummary(period: Period, onEdit: () -> Unit) {
+    if (period.note.isBlank()) {
+        TextButton(onClick = onEdit) { Text(stringResource(R.string.note_add)) }
+    } else {
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onEdit),
+        ) {
+            Column(Modifier.padding(16.dp)) {
+                Text(
+                    stringResource(R.string.note_title),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+                Text(period.note, style = MaterialTheme.typography.bodyLarge)
+            }
+        }
+    }
+}
+
+@Composable
+private fun NoteDialog(period: Period, onDismiss: () -> Unit, onSave: (String) -> Unit) {
+    var text by rememberSaveable(period.start) { mutableStateOf(period.note) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(if (period.note.isBlank()) R.string.note_add else R.string.note_edit)) },
+        text = {
+            Column {
+                Text(
+                    Format.range(LocalContext.current.resources, period),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(bottom = 8.dp),
+                )
+                OutlinedTextField(
+                    value = text,
+                    onValueChange = { text = it.take(PeriodLog.MAX_NOTE_LENGTH) },
+                    placeholder = { Text(stringResource(R.string.note_hint)) },
+                    minLines = 3,
+                    maxLines = 8,
+                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = { onSave(text) }) { Text(stringResource(R.string.save)) }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
+        },
+    )
 }
 
 @Composable
@@ -468,7 +560,12 @@ private fun DayCell(
 }
 
 @Composable
-private fun HistoryCard(state: AppState, today: LocalDate, onDelete: (Period) -> Unit) {
+private fun HistoryCard(
+    state: AppState,
+    today: LocalDate,
+    onEditNote: (Period) -> Unit,
+    onDelete: (Period) -> Unit,
+) {
     val res = LocalContext.current.resources
     val entries = remember(state, today) { CycleCalculator.history(state.periods, today) }
     Card(modifier = Modifier.fillMaxWidth()) {
@@ -484,13 +581,27 @@ private fun HistoryCard(state: AppState, today: LocalDate, onDelete: (Period) ->
             }
             entries.forEach { entry ->
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                    Column(Modifier.weight(1f)) {
+                    Column(
+                        Modifier
+                            .weight(1f)
+                            .clickable { onEditNote(entry.period) }
+                            .padding(vertical = 6.dp),
+                    ) {
                         Text(Format.range(res, entry.period), style = MaterialTheme.typography.bodyLarge)
                         Text(
                             Format.historyDetail(res, entry),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
+                        if (entry.period.note.isNotBlank()) {
+                            Text(
+                                entry.period.note,
+                                style = MaterialTheme.typography.bodyMedium,
+                                maxLines = 3,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.padding(top = 2.dp),
+                            )
+                        }
                     }
                     IconButton(onClick = { onDelete(entry.period) }) {
                         Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.delete))
@@ -508,6 +619,7 @@ private fun DayActionsDialog(
     today: LocalDate,
     onDismiss: () -> Unit,
     onApply: (List<Period>, String) -> Unit,
+    onEditNote: (Period) -> Unit,
 ) {
     val res = LocalContext.current.resources
     val covering = PeriodLog.periodAt(state.periods, day, today)
@@ -529,6 +641,9 @@ private fun DayActionsDialog(
                     }) { Text(stringResource(R.string.day_action_end)) }
                 }
                 if (covering != null) {
+                    TextButton(onClick = { onEditNote(covering) }) {
+                        Text(stringResource(R.string.day_action_note))
+                    }
                     TextButton(onClick = {
                         onApply(PeriodLog.delete(state.periods, covering.start), res.getString(R.string.done_deleted))
                     }) { Text(stringResource(R.string.day_action_delete), color = MaterialTheme.colorScheme.error) }

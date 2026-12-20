@@ -10,6 +10,7 @@ import io.github.xprss.periodcalenda.core.PeriodLog
 import io.github.xprss.periodcalenda.core.PrimaryAction
 import io.github.xprss.periodcalenda.data.PeriodRepository
 import io.github.xprss.periodcalenda.reminder.Notifications
+import io.github.xprss.periodcalenda.ui.AppLocale
 import io.github.xprss.periodcalenda.ui.Format
 import java.time.LocalDate
 
@@ -21,14 +22,14 @@ class ActionReceiver : BroadcastReceiver() {
         when (intent.action) {
             ACTION_TOGGLE -> {
                 val done = repo.toggleToday()
-                Toast.makeText(context, Format.actionDone(context.resources, done), Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, Format.actionDone(AppLocale.localized(context).resources, done), Toast.LENGTH_SHORT).show()
             }
 
             ACTION_START -> {
                 NotificationManagerCompat.from(context).cancel(Notifications.REMINDER_ID)
                 if (PeriodLog.primaryAction(repo.current.periods, LocalDate.now()) != PrimaryAction.END) {
                     val done = repo.toggleToday()
-                    Toast.makeText(context, Format.actionDone(context.resources, done), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, Format.actionDone(AppLocale.localized(context).resources, done), Toast.LENGTH_SHORT).show()
                 }
             }
 

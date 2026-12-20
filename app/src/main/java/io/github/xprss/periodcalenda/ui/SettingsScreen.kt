@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -21,6 +22,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -38,6 +40,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -52,7 +55,8 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(state: AppState, repo: PeriodRepository, onBack: () -> Unit) {
-    val res = LocalContext.current.resources
+    val context = LocalContext.current
+    val res = context.resources
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val deniedMessage = stringResource(R.string.settings_notifications_denied)
@@ -116,6 +120,15 @@ fun SettingsScreen(state: AppState, repo: PeriodRepository, onBack: () -> Unit) 
             }
 
             SettingCard {
+                SwitchRow(
+                    title = stringResource(R.string.settings_auto_end),
+                    hint = stringResource(R.string.settings_auto_end_hint, Format.days(res, state.settings.periodLength)),
+                    checked = state.settings.autoEnd,
+                    onCheckedChange = { on -> repo.update { it.copy(settings = it.settings.copy(autoEnd = on)) } },
+                )
+            }
+
+            SettingCard {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(stringResource(R.string.settings_reminders), style = MaterialTheme.typography.titleMedium)
@@ -132,6 +145,39 @@ fun SettingsScreen(state: AppState, repo: PeriodRepository, onBack: () -> Unit) 
                         },
                         modifier = Modifier.padding(start = 12.dp),
                     )
+                }
+            }
+
+            SettingCard {
+                Text(stringResource(R.string.settings_language), style = MaterialTheme.typography.titleMedium)
+                AppLocale.CHOICES.forEach { language ->
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .selectable(
+                                selected = state.language == language,
+                                role = Role.RadioButton,
+                                onClick = {
+                                    if (state.language != language) {
+                                        repo.update { it.copy(language = language) }
+                                        AppLocale.findActivity(context)?.recreate()
+                                    }
+                                },
+                            )
+                            .padding(vertical = 4.dp),
+                    ) {
+                        RadioButton(selected = state.language == language, onClick = null)
+                        Text(
+                            text = when (language) {
+                                "it" -> stringResource(R.string.language_it)
+                                "en" -> stringResource(R.string.language_en)
+                                else -> stringResource(R.string.language_system)
+                            },
+                            style = MaterialTheme.typography.bodyLarge,
+                            modifier = Modifier.padding(start = 12.dp),
+                        )
+                    }
                 }
             }
 
@@ -169,6 +215,17 @@ fun SettingsScreen(state: AppState, repo: PeriodRepository, onBack: () -> Unit) 
                 TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.cancel)) }
             },
         )
+    }
+}
+
+@Composable
+private fun SwitchRow(title: String, hint: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f)) {
+            Text(title, style = MaterialTheme.typography.titleMedium)
+            Text(hint, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Switch(checked = checked, onCheckedChange = onCheckedChange, modifier = Modifier.padding(start = 12.dp))
     }
 }
 

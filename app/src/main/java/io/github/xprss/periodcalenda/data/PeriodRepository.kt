@@ -18,6 +18,8 @@ data class AppState(
     val settings: CycleSettings = CycleSettings(),
     val remindersEnabled: Boolean = false,
     val reminderCardDismissed: Boolean = false,
+    /** "" follows the phone language, otherwise a language tag such as "it" or "en". */
+    val language: String = "",
 )
 
 /**
@@ -54,6 +56,10 @@ class PeriodRepository private constructor(private val context: Context) {
         update { it.copy(periods = periods) }
     }
 
+    fun setNote(start: LocalDate, note: String) {
+        update { it.copy(periods = PeriodLog.setNote(it.periods, start, note)) }
+    }
+
     /** The one-tap action used by the big button and the widget. Returns what was done. */
     @Synchronized
     fun toggleToday(): PrimaryAction {
@@ -70,8 +76,9 @@ class PeriodRepository private constructor(private val context: Context) {
 
     @Synchronized
     fun clearAll() {
-        prefs.edit().clear().apply()
-        mutableState.value = AppState()
+        val language = current.language
+        prefs.edit().clear().putString(KEY_LANGUAGE, language).apply()
+        mutableState.value = AppState(language = language)
         refreshSideEffects()
     }
 
@@ -93,12 +100,14 @@ class PeriodRepository private constructor(private val context: Context) {
         val settings = CycleSettings(
             cycleLength = prefs.getInt(KEY_CYCLE_LENGTH, CycleSettings.DEFAULT_CYCLE_LENGTH),
             periodLength = prefs.getInt(KEY_PERIOD_LENGTH, CycleSettings.DEFAULT_PERIOD_LENGTH),
+            autoEnd = prefs.getBoolean(KEY_AUTO_END, false),
         ).coerced()
         return AppState(
             periods = PeriodLog.normalize(PeriodCodec.decode(prefs.getString(KEY_PERIODS, null)), LocalDate.now(), settings),
             settings = settings,
             remindersEnabled = prefs.getBoolean(KEY_REMINDERS, false),
             reminderCardDismissed = prefs.getBoolean(KEY_REMINDER_CARD_DISMISSED, false),
+            language = prefs.getString(KEY_LANGUAGE, null).orEmpty(),
         )
     }
 
@@ -109,6 +118,8 @@ class PeriodRepository private constructor(private val context: Context) {
             .putInt(KEY_PERIOD_LENGTH, state.settings.periodLength)
             .putBoolean(KEY_REMINDERS, state.remindersEnabled)
             .putBoolean(KEY_REMINDER_CARD_DISMISSED, state.reminderCardDismissed)
+            .putBoolean(KEY_AUTO_END, state.settings.autoEnd)
+            .putString(KEY_LANGUAGE, state.language)
             .apply()
     }
 
@@ -120,6 +131,8 @@ class PeriodRepository private constructor(private val context: Context) {
         private const val KEY_REMINDERS = "reminders_enabled"
         private const val KEY_REMINDER_CARD_DISMISSED = "reminder_card_dismissed"
         private const val KEY_NOTIFIED = "notified_keys"
+        private const val KEY_AUTO_END = "auto_end"
+        private const val KEY_LANGUAGE = "language"
 
         @Volatile
         private var instance: PeriodRepository? = null

@@ -91,6 +91,23 @@
     <string name="settings_privacy">Your data stays on this phone: the app has no internet access.</string>
     <string name="settings_version">Version %1$s</string>
 
+    <!-- Descriptions -->
+    <string name="note_title">Description</string>
+    <string name="note_hint">Symptoms, mood, flow…</string>
+    <string name="note_add">Add a description</string>
+    <string name="note_edit">Edit description</string>
+    <string name="save">Save</string>
+    <string name="done_note_saved">Description saved</string>
+    <string name="day_action_note">Description of this period</string>
+
+    <!-- Automatic end and language -->
+    <string name="settings_auto_end">End automatically</string>
+    <string name="settings_auto_end_hint">If you forget to tap \"Period ended\", the period ends by itself after %1$s, the period length set above.</string>
+    <string name="settings_language">Language</string>
+    <string name="language_system">Phone language</string>
+    <string name="language_it" translatable="false">Italiano</string>
+    <string name="language_en" translatable="false">English</string>
+
     <!-- Notifications -->
     <string name="notification_channel">Period reminders</string>
     <string name="notification_title">Period reminder</string>

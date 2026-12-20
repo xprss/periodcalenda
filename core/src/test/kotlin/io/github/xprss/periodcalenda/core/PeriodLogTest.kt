@@ -104,6 +104,32 @@ class PeriodLogTest {
     }
 
     @Test
+    fun `auto end closes the period after the set length`() {
+        val auto = settings.copy(autoEnd = true)
+        val periods = listOf(Period(d(1), null))
+        assertEquals(periods, PeriodLog.normalize(periods, d(5), auto))
+        assertEquals(listOf(Period(d(1), d(5))), PeriodLog.normalize(periods, d(6), auto))
+        assertEquals(PrimaryAction.START, PeriodLog.primaryAction(PeriodLog.normalize(periods, d(6), auto), d(6)))
+        assertEquals(periods, PeriodLog.normalize(periods, d(6), settings))
+    }
+
+    @Test
+    fun `auto end follows the custom period length`() {
+        val auto = CycleSettings(periodLength = 3, autoEnd = true)
+        assertEquals(listOf(Period(d(1), d(3))), PeriodLog.normalize(listOf(Period(d(1))), d(4), auto))
+    }
+
+    @Test
+    fun `notes are set, trimmed and kept by other operations`() {
+        val periods = PeriodLog.setNote(listOf(Period(d(1), null)), d(1), "  crampi  ")
+        assertEquals("crampi", periods.single().note)
+        val ended = PeriodLog.toggle(periods, d(4), settings)
+        assertEquals(Period(d(1), d(4), "crampi"), ended.single())
+        assertEquals("", PeriodLog.setNote(ended, d(1), "   ").single().note)
+        assertEquals(PeriodLog.MAX_NOTE_LENGTH, PeriodLog.setNote(ended, d(1), "x".repeat(900)).single().note.length)
+    }
+
+    @Test
     fun `delete removes the period`() {
         val periods = listOf(Period(d(1, 11), d(5, 11)), Period(d(1), d(4)))
         assertEquals(listOf(Period(d(1), d(4))), PeriodLog.delete(periods, d(1, 11)))

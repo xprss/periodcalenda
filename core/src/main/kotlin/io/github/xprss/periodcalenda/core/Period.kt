@@ -5,8 +5,9 @@ import java.time.temporal.ChronoUnit
 
 /**
  * A logged period. [end] is inclusive; `null` means the period is still going on.
+ * [note] is the person's own free text description (symptoms, mood, flow…).
  */
-data class Period(val start: LocalDate, val end: LocalDate? = null) {
+data class Period(val start: LocalDate, val end: LocalDate? = null, val note: String = "") {
 
     val isOngoing: Boolean get() = end == null
 

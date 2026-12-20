@@ -29,15 +29,21 @@ object PeriodLog {
     /** Extra days, beyond the expected length, before asking "did you forget to mark the end?". */
     const val OVERDUE_GRACE_DAYS = 3
 
+    /** Longest description kept for a period. */
+    const val MAX_NOTE_LENGTH = 500
+
     fun normalize(periods: List<Period>, today: LocalDate, settings: CycleSettings): List<Period> {
-        val len = settings.coerced().periodLength.toLong()
+        val s = settings.coerced()
+        val len = s.periodLength.toLong()
         val sorted = periods.distinctBy { it.start }.sortedBy { it.start }
         return sorted.mapIndexed { index, period ->
             val next = sorted.getOrNull(index + 1)
             var end = period.end
             if (end == null) {
-                val stale = daysBetween(period.start, today) >= STALE_AFTER_DAYS
-                if (next != null || stale) end = period.start.plusDays(len - 1)
+                val elapsed = daysBetween(period.start, today)
+                val stale = elapsed >= STALE_AFTER_DAYS
+                val autoEnded = s.autoEnd && elapsed >= len
+                if (next != null || stale || autoEnded) end = period.start.plusDays(len - 1)
             }
             if (end != null && next != null && !end.isBefore(next.start)) end = next.start.minusDays(1)
             if (end != null && end.isBefore(period.start)) end = period.start
@@ -115,4 +121,8 @@ object PeriodLog {
         end(periods, date, today, settings) != normalize(periods, today, settings)
 
     fun delete(periods: List<Period>, start: LocalDate): List<Period> = periods.filterNot { it.start == start }
+
+    /** Sets the description of the period that started on [start]; blank text removes it. */
+    fun setNote(periods: List<Period>, start: LocalDate, note: String): List<Period> =
+        periods.map { if (it.start == start) it.copy(note = note.trim().take(MAX_NOTE_LENGTH)) else it }
 }
